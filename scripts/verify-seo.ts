@@ -14,7 +14,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mrkBusiness } from '../src/config/business';
-import { resolveIndexingAuthorized } from '../src/lib/seo';
+import {
+  buildCanonicalUrl,
+  getAllCanonicalPaths,
+  RESTRICTED_NON_INDEXABLE_PATHS,
+  resolveIndexingAuthorized,
+} from '../src/lib/seo';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
@@ -41,14 +46,57 @@ function robotsDisallows(robotsTxt: string, pathname: string): boolean {
     .some((rule) => pathname.startsWith(rule));
 }
 
+function readInternalPaths(html: string, pageUrl: string): string[] {
+  return [...html.matchAll(/<a\b[^>]*\shref=["']([^"']+)["']/gi)].flatMap((match) => {
+    const href = match[1];
+    try {
+      const url = new URL(href, pageUrl);
+      return url.origin === mrkBusiness.canonicalOrigin ? [url.pathname] : [];
+    } catch {
+      return [];
+    }
+  });
+}
+
+function hasSchemaNodes(html: string): boolean {
+  const scripts = [...html.matchAll(/<script\b[^>]*\stype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  if (scripts.length === 0) return false;
+  return scripts.every(([, body]) => {
+    try {
+      const value: unknown = JSON.parse(body);
+      const nodes: unknown[] = Array.isArray(value) ? value : [value];
+      return nodes.length > 0 && nodes.every((node) =>
+        typeof node === 'object' && node !== null
+        && '@context' in node && node['@context'] === 'https://schema.org'
+        && ('@type' in node || '@graph' in node));
+    } catch {
+      return false;
+    }
+  });
+}
+
 export function verifyDist(dist: string, indexable: boolean, vercelJsonPath = path.join(root, 'vercel.json')): string[] {
   const errors: string[] = [];
   const read = (p: string) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf-8') : undefined);
 
   const sitemap = read(path.join(dist, 'sitemap.xml'));
   if (!sitemap) return [`dist/sitemap.xml is missing`];
+  const xmlEnvelope = /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">([\s\S]*)<\/urlset>$/;
+  const entries = sitemap.trim().match(xmlEnvelope)?.[1];
+  if (!entries || entries.replace(/<url>\s*<loc>[^<>&]+<\/loc>\s*<changefreq>weekly<\/changefreq>\s*<priority>(?:1\.0|0\.[89])<\/priority>\s*<\/url>/g, '').trim()) {
+    errors.push('sitemap.xml does not match the generated XML structure');
+  }
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  if (locs.length === 0) errors.push('sitemap.xml contains no <loc> entries');
+  const canonicalPaths = getAllCanonicalPaths();
+  const sitemapUrls = new Set(locs);
+  const expectedUrls = new Set(canonicalPaths.map(buildCanonicalUrl));
+  if (locs.length !== sitemapUrls.size) errors.push('sitemap.xml contains duplicate URLs');
+  for (const loc of expectedUrls) {
+    if (!sitemapUrls.has(loc)) errors.push(`sitemap.xml is missing expected URL: ${loc}`);
+  }
+  for (const loc of sitemapUrls) {
+    if (!expectedUrls.has(loc)) errors.push(`sitemap.xml contains a non-canonical or unapproved URL: ${loc}`);
+  }
 
   const productionRobots = read(path.join(dist, 'robots.production.txt'));
   const previewRobots = read(path.join(dist, 'robots.preview.txt'));
@@ -68,12 +116,13 @@ export function verifyDist(dist: string, indexable: boolean, vercelJsonPath = pa
   }
 
   const expectedRobots = indexable ? 'index, follow' : 'noindex, nofollow';
-  for (const loc of locs) {
-    if (!loc.startsWith(`${mrkBusiness.canonicalOrigin}/`) && loc !== mrkBusiness.canonicalOrigin) {
-      errors.push(`sitemap URL is off the canonical origin: ${loc}`);
-      continue;
-    }
-    const pathname = new URL(loc).pathname;
+  const knownPaths = new Set([...canonicalPaths, ...RESTRICTED_NON_INDEXABLE_PATHS]);
+  const seenTitles = new Map<string, string>();
+  const seenDescriptions = new Map<string, string>();
+  const pageLinks = new Map<string, string[]>();
+
+  for (const pathname of canonicalPaths) {
+    const loc = buildCanonicalUrl(pathname);
     const file = pageFileFor(dist, pathname);
     const html = read(file);
     if (!html) {
@@ -87,6 +136,50 @@ export function verifyDist(dist: string, indexable: boolean, vercelJsonPath = pa
     if (productionRobots && robotsDisallows(productionRobots, pathname)) {
       errors.push(`${loc}: sitemap URL is blocked by robots.production.txt`);
     }
+
+    const metadata = [
+      { field: 'title', re: /<title>([^<]*)<\/title>/gi, seen: seenTitles },
+      { field: 'description', re: /<meta\s+name=["']description["']\s+content=["']([^"']*)["']/gi, seen: seenDescriptions },
+    ];
+    for (const { field, re, seen } of metadata) {
+      const matches = [...html.matchAll(re)];
+      const value = matches[0]?.[1].trim().toLowerCase();
+      if (matches.length !== 1 || !value) {
+        errors.push(`${loc}: expected exactly one non-empty ${field}`);
+      } else if (seen.has(value)) {
+        errors.push(`${loc}: duplicate ${field} also used on ${seen.get(value)}`);
+      } else {
+        seen.set(value, loc);
+      }
+    }
+    const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+    if (headings.length !== 1 || !headings[0][1].replace(/<[^>]*>/g, '').trim()) {
+      errors.push(`${loc}: expected exactly one non-empty prerendered H1`);
+    }
+    if (!hasSchemaNodes(html)) errors.push(`${loc}: missing or invalid Schema.org JSON-LD in prerendered HTML`);
+
+    const links = [...new Set(readInternalPaths(html, loc))];
+    pageLinks.set(pathname, links);
+    for (const link of links) {
+      if (!knownPaths.has(link)) errors.push(`${loc}: internal link does not match a canonical route: ${link}`);
+    }
+  }
+
+  for (const pathname of RESTRICTED_NON_INDEXABLE_PATHS) {
+    const file = pageFileFor(dist, pathname);
+    if (readMetaRobots(read(file) ?? '') !== 'noindex, nofollow') {
+      errors.push(`${pathname}: restricted prerendered page missing or not marked noindex, nofollow`);
+    }
+  }
+
+  const reachable = new Set(['/']);
+  for (const pathname of reachable) {
+    for (const link of pageLinks.get(pathname) ?? []) {
+      if (pageLinks.has(link)) reachable.add(link);
+    }
+  }
+  for (const pathname of pageLinks.keys()) {
+    if (!reachable.has(pathname)) errors.push(`${pathname}: no prerendered link path from the homepage`);
   }
 
   const vercelJson = read(vercelJsonPath);

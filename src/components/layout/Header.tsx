@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Menu, X, Phone, ArrowRight } from "lucide-react";
 import { mrkBusiness } from "../../config/business";
+import { MRKWordmark } from "../brand/MRKLogo";
 const links = [
   { label: "Home", path: "/" },
   { label: "Services", path: "/services" },
@@ -68,11 +69,8 @@ export const Header: React.FC<{
     >
       <div className="cinema-wrap header-row">
         <a className="header-brand" href="/" onClick={go("/")}>
-          <img
-            src={mrkBusiness.brandAssets.logoWordmark}
-            alt="MRK Removals Adelaide"
-            width="720"
-            height="251"
+          <MRKWordmark
+            sizes="(max-width: 359px) 110px, (max-width: 599px) 130px, (max-width: 899px) 175px, (max-width: 1199px) 155px, 192px"
           />
         </a>
         <nav className="desktop-nav" aria-label="Primary Navigation">

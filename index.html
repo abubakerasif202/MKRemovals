@@ -14,8 +14,9 @@
     <link rel="alternate icon" type="image/png" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
 
-    <!-- Preload LCP Hero Image for Maximum Core Web Vitals Speed -->
+    <!-- Homepage LCP preloads; the prerender step removes these on other routes. -->
     <link
+      data-home-hero-preload
       rel="preload"
       as="image"
       type="image/avif"
@@ -26,6 +27,7 @@
       fetchpriority="high"
     />
     <link
+      data-home-hero-preload
       rel="preload"
       as="image"
       type="image/avif"

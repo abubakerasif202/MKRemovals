@@ -1,7 +1,6 @@
 import React from 'react';
-import { Phone, ArrowRight, MapPin, ShieldCheck, CheckCircle2, Clock } from 'lucide-react';
+import { Phone, ArrowRight, MapPin, CheckCircle2, Clock } from 'lucide-react';
 import { getServiceAreaBySlug, MRK_SERVICE_AREAS } from '../content/service-areas';
-import { MRK_SERVICES } from '../content/services';
 import {
   mrkBusiness,
   formatIndicativeRateHeadline,
@@ -9,6 +8,7 @@ import {
 } from '../config/business';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { QuoteForm } from '../components/forms/QuoteForm';
+import { photoSrcSet } from '../components/ui/ResponsiveImage';
 import { NotFoundPage } from './NotFoundPage';
 
 interface ServiceAreaDetailPageProps {
@@ -51,7 +51,7 @@ export const ServiceAreaDetailPage: React.FC<ServiceAreaDetailPageProps> = ({
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B1B33] tracking-tight">
-              Removalists for {area.title}
+              {area.heading ?? `Removalists for ${area.title}`}
             </h1>
 
             <p className="text-base sm:text-lg text-[#33445C] leading-relaxed">
@@ -62,7 +62,11 @@ export const ServiceAreaDetailPage: React.FC<ServiceAreaDetailPageProps> = ({
             <div className="relative rounded-2xl overflow-hidden border border-[#D7E0EC] h-56 sm:h-72 my-4 shadow-xl group">
               <img
                 src={mrkBusiness.photographyAssets.adelaideSkylineTwilight}
-                alt={`${area.title} Adelaide local moving corridor`}
+                srcSet={photoSrcSet(mrkBusiness.photographyAssets.adelaideSkylineTwilight)}
+                sizes="(min-width: 1280px) 795px, (min-width: 1024px) 63vw, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+                alt=""
+                width={960}
+                height={412}
                 className="w-full h-full object-cover object-center filter brightness-110 saturate-110 transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B33]/60 via-[#0B1B33]/10 to-transparent" />
@@ -169,6 +173,33 @@ export const ServiceAreaDetailPage: React.FC<ServiceAreaDetailPageProps> = ({
           ))}
         </div>
       </section>
+
+      {area.relatedServices && (
+        <section className="mrk-surface rounded-3xl p-6 sm:p-8 border border-[#D7E0EC] space-y-4 shadow-md">
+          <h2 className="font-display text-xl font-bold text-[#0B1B33]">
+            Choose a moving service for {area.shortName}
+          </h2>
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#0B1B33]">
+            {area.relatedServices.map(({ slug: serviceSlug, label }) => (
+              <li key={serviceSlug}>
+                <a className="inline-block py-2 underline underline-offset-4 hover:text-[#A00E2C]" href={`/services/${serviceSlug}`}>
+                  {label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a className="inline-block py-2 underline underline-offset-4 hover:text-[#A00E2C]" href="/pricing">
+                See indicative moving prices
+              </a>
+            </li>
+            <li>
+              <a className="inline-block py-2 underline underline-offset-4 hover:text-[#A00E2C]" href="/quote">
+                Request an Adelaide moving quote
+              </a>
+            </li>
+          </ul>
+        </section>
+      )}
 
       {/* Other Adelaide Corridors */}
       <section className="space-y-4">

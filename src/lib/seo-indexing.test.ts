@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { resolveIndexingAuthorized, generateRobotsTxt, generateSitemapXml, resolveRouteSeo, getAllCanonicalPaths, buildCanonicalUrl } from './seo';
+import { resolveIndexingAuthorized, generateRobotsTxt, generateSitemapXml, resolveRouteSeo, getAllCanonicalPaths, buildCanonicalUrl, RESTRICTED_NON_INDEXABLE_PATHS } from './seo';
 import { verifyDist, pageFileFor } from '../../scripts/verify-seo';
 
 test('production host is always indexable, even with no env or a hostile env', () => {
@@ -73,7 +73,11 @@ function writeFixture(homeRobots: string): string {
     const file = pageFileFor(dist, p);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     const robots = p === '/' ? homeRobots : 'index, follow';
-    fs.writeFileSync(file, `<head><meta name="robots" content="${robots}" /><link rel="canonical" href="${buildCanonicalUrl(p)}" /></head>`);
+    const links = p === '/' ? getAllCanonicalPaths().map((route) => `<a href="${route}">${route}</a>`).join('') : '';
+    fs.writeFileSync(file, `<head><title>Title ${p}</title><meta name="description" content="Description ${p}" /><meta name="robots" content="${robots}" /><link rel="canonical" href="${buildCanonicalUrl(p)}" /><script type="application/ld+json">{"@context":"https://schema.org","@type":"MovingCompany"}</script></head><body><h1>Heading ${p}</h1>${links}</body>`);
+  }
+  for (const p of RESTRICTED_NON_INDEXABLE_PATHS) {
+    fs.writeFileSync(pageFileFor(dist, p), '<meta name="robots" content="noindex, nofollow" />');
   }
   return dist;
 }
@@ -96,6 +100,56 @@ test('build guard FAILS when a shadowing dist/robots.txt exists', () => {
   try {
     fs.writeFileSync(path.join(dist, 'robots.txt'), 'User-agent: *\nDisallow: /');
     assert.ok(verifyDist(dist, true).some((e) => e.includes('dist/robots.txt must not exist')));
+  } finally {
+    fs.rmSync(dist, { recursive: true, force: true });
+  }
+});
+
+
+test('build guard rejects truncated sitemap XML despite complete URL coverage', () => {
+  const dist = writeFixture('index, follow');
+  try {
+    const sitemap = path.join(dist, 'sitemap.xml');
+    fs.writeFileSync(sitemap, fs.readFileSync(sitemap, 'utf-8').replace('</urlset>', ''));
+    assert.match(verifyDist(dist, true).join('\n'), /sitemap.xml does not match the generated XML structure/);
+  } finally {
+    fs.rmSync(dist, { recursive: true, force: true });
+  }
+});
+
+test('build guard catches missing, duplicate and unapproved sitemap URLs', () => {
+  const dist = writeFixture('index, follow');
+  try {
+    const sitemap = path.join(dist, 'sitemap.xml');
+    const xml = fs.readFileSync(sitemap, 'utf-8');
+    const changed = xml.replace(buildCanonicalUrl('/pricing'), buildCanonicalUrl('/privacy'))
+      .replace('</urlset>', `<url><loc>${buildCanonicalUrl('/')}</loc></url></urlset>`);
+    fs.writeFileSync(sitemap, changed);
+    const errors = verifyDist(dist, true).join('\n');
+    assert.match(errors, /sitemap.xml contains duplicate URLs/);
+    assert.match(errors, /sitemap.xml is missing expected URL: .*\/pricing/);
+    assert.match(errors, /sitemap.xml contains a non-canonical or unapproved URL: .*\/privacy/);
+  } finally {
+    fs.rmSync(dist, { recursive: true, force: true });
+  }
+});
+
+test('build guard catches missing headings, duplicate metadata, malformed JSON-LD and broken or orphan links', () => {
+  const dist = writeFixture('index, follow');
+  try {
+    const home = pageFileFor(dist, '/');
+    const html = fs.readFileSync(home, 'utf-8');
+    fs.writeFileSync(home, html.replace('href="/pricing"', 'href="./missing"')
+      .replace('<h1>Heading /</h1>', '')
+      .replace('"@type":"MovingCompany"', '"@type":'));
+    const pricing = pageFileFor(dist, '/pricing');
+    fs.writeFileSync(pricing, fs.readFileSync(pricing, 'utf-8').replace('Title /pricing', 'Title /'));
+    const errors = verifyDist(dist, true).join('\n');
+    assert.match(errors, /expected exactly one non-empty prerendered H1/);
+    assert.match(errors, /missing or invalid Schema.org JSON-LD/);
+    assert.match(errors, /duplicate title/);
+    assert.match(errors, /internal link does not match a canonical route: \/missing/);
+    assert.match(errors, /\/pricing: no prerendered link path from the homepage/);
   } finally {
     fs.rmSync(dist, { recursive: true, force: true });
   }

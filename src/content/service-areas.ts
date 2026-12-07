@@ -16,6 +16,10 @@ export interface ServiceAreaItem {
   keySuburbs: string[];
   postcodes: string[];
   summary: string;
+  heading?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  relatedServices?: { slug: string; label: string }[];
   localMovingProfile: string;
   accessAndParkingConsiderations: string[];
   commonPropertyTypes: string[];
@@ -30,6 +34,13 @@ export const MRK_SERVICE_AREAS: ServiceAreaItem[] = [
     regionGroup: 'Central & Park Lands',
     title: 'Adelaide CBD & North Adelaide',
     shortName: 'Adelaide CBD & North Adelaide',
+    heading: 'Adelaide CBD removalists for apartment and office moves',
+    seoTitle: 'Adelaide CBD Removalists | Apartment & Office Moves | MRK',
+    seoDescription: 'Moving in Adelaide CBD or North Adelaide? Plan service lifts, loading bays and street access for your apartment or office move. Request a quote from MRK.',
+    relatedServices: [
+      { slug: 'apartment-strata-moves', label: 'Apartment and strata moves' },
+      { slug: 'office-commercial-relocations', label: 'Office removalists in Adelaide' },
+    ],
     keySuburbs: [
       'Adelaide CBD',
       'North Adelaide',
@@ -44,11 +55,11 @@ export const MRK_SERVICE_AREAS: ServiceAreaItem[] = [
     summary:
       'Apartment towers, heritage bluestone cottages, and commercial suites across the Adelaide square mile, North Adelaide, and Park Lands fringe.',
     localMovingProfile:
-      'Moves within the 5000 and 5006 postcodes typically involve either multi-storey apartment buildings with strict lift lock-off bookings or historic terrace cottages with narrow rear laneways and timed street parking.',
+      'Moving into a city apartment or relocating an office in Adelaide CBD? Check the loading bay, lift and carry route at both buildings before booking. In North Adelaide, a narrow rear lane can make street access a better option than the driveway; tell us where the truck could legally stop.',
     accessAndParkingConsiderations: [
-      'Book building service lifts and loading docks with strata management at least 7–14 days in advance.',
-      'Check Adelaide City Council kerbside signage for 15-minute/30-minute loading zone limits, bus lanes, and peak-hour clearways.',
-      'Confirm basement height clearances—most removal trucks require street-level or open-air dock loading rather than 2.1m underground car parks.',
+      'Ask the building manager at each address how far ahead you need to book a service lift or loading dock. Share the approved times, lift dimensions and any protection or paperwork requirements in your enquiry.',
+      'Check kerbside signs for loading-zone time limits, clearways and bus lanes. Ask the building manager or relevant council about options if there is no suitable on-site loading area.',
+      'Send the signed height and width limits for any basement ramp or covered dock so MRK can assess whether the truck fits.',
       'In North Adelaide and Parkside cottages, measure narrow hallway arches before moving king mattresses or deep modular lounges.',
     ],
     commonPropertyTypes: [
@@ -59,7 +70,7 @@ export const MRK_SERVICE_AREAS: ServiceAreaItem[] = [
     arterialCorridors: ['North Terrace', 'West Terrace', 'East Terrace', 'Greenhill Road', 'O’Connell Street'],
     planningTips: [
       'Share your exact building name and loading bay street entrance when submitting a quote.',
-      'Have all small items boxed and stacked near the entry door before your lift booking window starts.',
+      'If moving an office, label cartons and furniture by destination room or floor, and nominate a contact who can give access at each building.',
     ],
   },
   {
@@ -106,6 +117,13 @@ export const MRK_SERVICE_AREAS: ServiceAreaItem[] = [
     regionGroup: 'Western & Coastal',
     title: 'Glenelg, Henley Beach & Western Suburbs',
     shortName: 'Western & Coastal',
+    heading: 'Removalists for Glenelg, Henley Beach and the western suburbs',
+    seoTitle: 'Glenelg & Henley Beach Removalists | MRK Removals',
+    seoDescription: 'Plan your Glenelg or Henley Beach move with MRK. Share beachfront apartment access, stairs and truck parking details for a tailored moving quote.',
+    relatedServices: [
+      { slug: 'apartment-strata-moves', label: 'Apartment and strata moves' },
+      { slug: 'house-removals', label: 'Local house removals' },
+    ],
     keySuburbs: [
       'Glenelg',
       'Henley Beach',
@@ -121,11 +139,11 @@ export const MRK_SERVICE_AREAS: ServiceAreaItem[] = [
     summary:
       'Esplanade apartments, coastal family homes, waterfront townhouses, and inner-west villa relocations from Brighton to Semaphore.',
     localMovingProfile:
-      'Coastal moves frequently involve multi-level beachfront apartments in Glenelg and Holdfast Shores, narrow esplanade side streets, or two-storey modern family homes with upstairs living areas facing the water.',
+      'Planning a move in Glenelg or Henley Beach? For a beachfront apartment, check whether the truck can reach a rear loading dock rather than stopping on the Esplanade. For a two-storey beachside home, tell us which large pieces need to go upstairs and whether the staircase turns.',
     accessAndParkingConsiderations: [
       'Upside-down floor plans (where living rooms, kitchens, and dining suites sit on the second floor for ocean views) require extra stair handling time.',
-      'Glenelg and Henley Square precincts become busy with beach parking on warm weekends—early morning starts secure closer truck access.',
-      'Sea breeze gusts along the Esplanade require keeping lightweight cartons and wrapping materials secured during loading.',
+      'Beach parking can be busy near Glenelg and Henley Square. Check signed parking restrictions and tell us about suitable loading access before choosing a time; an early start does not guarantee a space.',
+      'If the carry route crosses an exposed driveway or foreshore, keep lightweight cartons closed and tell us if there is a shorter sheltered route from the truck.',
     ],
     commonPropertyTypes: [
       'Marina and Esplanade apartments in Glenelg, West Lakes, and New Port',
@@ -135,7 +153,7 @@ export const MRK_SERVICE_AREAS: ServiceAreaItem[] = [
     arterialCorridors: ['Anzac Highway', 'Henley Beach Road', 'Tapleys Hill Road', 'Port Road', 'Military Road'],
     planningTips: [
       'Mention if your lounge or fridge needs to go up an internal staircase to an upstairs living zone.',
-      'Confirm strata lift dimensions for Holdfast Promenade and Esplanade buildings.',
+      'For Holdfast Promenade or Esplanade apartments, confirm service lift dimensions, loading hours and the street entrance for the dock.',
     ],
   },
   {
@@ -219,6 +237,13 @@ export const MRK_SERVICE_AREAS: ServiceAreaItem[] = [
     regionGroup: 'Adelaide Hills',
     title: 'Stirling, Crafers, Hahndorf & Mount Barker',
     shortName: 'Adelaide Hills',
+    heading: 'Adelaide Hills removalists for Stirling and Mount Barker',
+    seoTitle: 'Adelaide Hills Removalists | Stirling & Mount Barker | MRK',
+    seoDescription: 'Moving in the Adelaide Hills, Stirling or Mount Barker? Plan steep driveways, narrow roads and truck access with MRK. Request a tailored moving quote.',
+    relatedServices: [
+      { slug: 'house-removals', label: 'Local house removals' },
+      { slug: 'furniture-single-item-moves', label: 'Furniture and smaller moves' },
+    ],
     keySuburbs: [
       'Stirling',
       'Crafers',
@@ -233,11 +258,11 @@ export const MRK_SERVICE_AREAS: ServiceAreaItem[] = [
     summary:
       'Acreage properties, Hills character homes, and Mount Barker estates serviced via the South Eastern Freeway.',
     localMovingProfile:
-      'Adelaide Hills relocations require extra attention to driveway turnaround room, overhanging gums, winter wet-weather footing, and South Eastern Freeway transit time between the Hills and metropolitan Adelaide.',
+      'Moving between the Adelaide Hills and the city, or between Hills properties, starts with checking access at both ends. A steep, narrow driveway in Stirling can present different loading challenges from an estate home in Mount Barker. Tell us where the truck can stop and how far furniture needs to be carried.',
     accessAndParkingConsiderations: [
-      'Unsealed gravel driveways, tight hairpin turns, or low timber carports in Stirling, Aldgate, and Bridgewater may limit large truck entry—always describe your driveway width and surface.',
-      'Allow for South Eastern Freeway travel time and gradient descent rules when coordinating settlement times between Adelaide plains and Mount Barker.',
-      'Damp winter leaves or mossy stone steps in the Hills require extra slip-prevention care during loading.',
+      'For steep or unsealed driveways, share the narrowest gate width, tight turns, surface and any overhead branches or carports. A photo from the road and one from the top of the drive can help MRK assess access before quoting.',
+      'On narrow rural approaches, note whether there is a level, lawful place to park and turn around without blocking traffic or a neighbour’s driveway. If the truck cannot reach the house, share the estimated distance from the alternative loading point.',
+      'Flag outdoor steps, loose gravel and slippery paths, especially if wet weather would change the safest route from the house to the truck.',
     ],
     commonPropertyTypes: [
       'Hills character residences and acreage homes set back on long driveways',
@@ -246,8 +271,8 @@ export const MRK_SERVICE_AREAS: ServiceAreaItem[] = [
     ],
     arterialCorridors: ['South Eastern Freeway (M1)', 'Mount Barker Road', 'Greenhill Road', 'Strathalbyn Road'],
     planningTips: [
-      'Let us know if your driveway has a turning circle or if the truck will need to reverse in or park at the road verge.',
-      'Confirm travel time expectations between metropolitan Adelaide and Mount Barker / Adelaide Hills in your quote.',
+      'For acreage, include shed contents and outdoor furniture in your inventory; note whether they are loaded from a separate entrance.',
+      'For a settlement-day move, share your key-release window at both addresses and allow for travel between the Hills and metropolitan Adelaide.',
     ],
   },
   {
