@@ -28,7 +28,7 @@ Verified 38 clicks / 471 impressions, 8.07% CTR, position 55.45. The previous 28
 
 ## Release boundaries
 
-Quote validation and provider routing unchanged. Tests intercept submissions; they verify UI and provider acceptance handling, not inbox delivery. Web3Forms browser submission, guarded receipts, provider fallbacks and server-side Redis remain untouched. No analytics tags found in the site source; no new tracking or advertising changes.
+Quote validation and provider routing unchanged. Tests intercept submissions; they verify UI and provider acceptance handling, not inbox delivery. Web3Forms browser submission, guarded receipts, provider fallbacks and server-side Redis remain untouched. An empty `VITE_MRK_GA_MEASUREMENT_ID` placeholder exists in `.env.example`, but no GA tag or measurement-ID consumer was found in source. No tracking or advertising changes.
 
 Production release is separately gated. Do not merge this branch until review and preview verification. Live sitemap checks did not establish Google indexation. External structured data validation and Search Console URL Inspection should be repeated against the reviewed release before considering indexing requests. Confirm pricing examples and specialist service scope with Moe; Google Business Profile, review outreach, directory edits and consent-compliant conversion tracking are owner decisions. No external business accounts were changed. The GitHub draft PR triggers the existing protected Vercel Preview workflow.
 
@@ -59,6 +59,10 @@ Office mobile remains above the 2.5-second lab LCP target. The results above are
 
 - Before: type check, 65 unit/integration tests passed, four real Redis cases skipped without a test Redis environment; preview build passed.
 - After: type check, both preview/noindex and production/indexable builds passed (24 prerendered routes), 69 unit/integration tests passed and four real Redis cases skipped. The post-prerender crawl verified all 21 canonical routes.
-- Browser checks: full Chrome desktop and Android run passed 87 tests with 17 convention-driven skips before the final preload change. The final branch passed all 40 focused asset, prerender and mocked quote tests across Chromium, Firefox, WebKit, iPhone and Android. An overlapping full Firefox/WebKit/iPhone run lost its shared preview server and is not evidence of a code failure or a clean pass.
-- Schema Markup Validator: locally generated office markup produced three detected items with no errors or warnings. Search eligibility and real Google indexing are separate checks.
+- Browser checks: full Chrome desktop and Android run passed 87 tests with 17 convention-driven skips before the final preload change. The final branch passed all 40 focused asset, prerender and mocked quote tests across Chromium, Firefox, WebKit, iPhone and Android. The standalone final Firefox/WebKit/iPhone run passed 141 tests with 18 skips after an earlier overlapping run lost its shared preview server.
+- Schema Markup Validator: locally generated office markup produced three detected items with no errors or warnings. Google Rich Results Test returned “Log in and try again” for the code sample; no eligibility result was obtained. Real Google indexing is also a separate check.
 - Commits: `cac18a0` crawl guard; `359fa07` sitemap syntax regression; `03244f6` commercial and local content; `96d124d` wordmarks; `4692010` relative links and pricing consistency; `a7ce733` hero preload scoping. [Draft PR #13](https://github.com/abubakerasif202/MKRemovals/pull/13) is for review only.
+
+## Deployment verification
+
+Protected Preview `dpl_EjpbNka5Dpgx9jubLmQbh2fjZ7Dk` (implementation at `963adc5`) was Ready. Unauthenticated requests returned a sign-in redirect and `X-Robots-Tag: noindex`. Authenticated inspection of home, office, pricing, quote and Hills confirmed unique intended titles, one prerendered H1, `noindex, nofollow` and correct homepage-only preload scoping. Preview robots served `Disallow: /`. Live production was rechecked and still pointed to `dpl_FCNqvYsQ8G7J8GuLBUhNmUGShhMa`; no merge or production deployment was performed.
