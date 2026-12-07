@@ -80,7 +80,7 @@ async function prerender() {
       React.createElement(App as React.ComponentType<{ initialPath?: string }>, { initialPath: route })
     );
 
-    let pageHtml = template;
+    let pageHtml = route === '/' ? template : template.replace(/<link\b[^>]*\bdata-home-hero-preload\b[^>]*>/gi, '');
 
     // Replace Title
     pageHtml = pageHtml.replace(

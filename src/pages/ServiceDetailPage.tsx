@@ -82,6 +82,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onNa
                 sizes="(min-width: 1024px) 66vw, 100vw"
                 width={1448}
                 height={720}
+                priority={service.slug === 'office-commercial-relocations'}
                 className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B33]/60 via-[#0B1B33]/10 to-transparent" />
