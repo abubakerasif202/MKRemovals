@@ -82,6 +82,11 @@ export function verifyDist(dist: string, indexable: boolean, vercelJsonPath = pa
 
   const sitemap = read(path.join(dist, 'sitemap.xml'));
   if (!sitemap) return [`dist/sitemap.xml is missing`];
+  const xmlEnvelope = /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">([\s\S]*)<\/urlset>$/;
+  const entries = sitemap.trim().match(xmlEnvelope)?.[1];
+  if (!entries || entries.replace(/<url>\s*<loc>[^<>&]+<\/loc>\s*<changefreq>weekly<\/changefreq>\s*<priority>(?:1\.0|0\.[89])<\/priority>\s*<\/url>/g, '').trim()) {
+    errors.push('sitemap.xml does not match the generated XML structure');
+  }
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const canonicalPaths = getAllCanonicalPaths();
   const sitemapUrls = new Set(locs);

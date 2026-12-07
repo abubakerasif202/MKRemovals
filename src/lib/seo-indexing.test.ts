@@ -106,6 +106,17 @@ test('build guard FAILS when a shadowing dist/robots.txt exists', () => {
 });
 
 
+test('build guard rejects truncated sitemap XML despite complete URL coverage', () => {
+  const dist = writeFixture('index, follow');
+  try {
+    const sitemap = path.join(dist, 'sitemap.xml');
+    fs.writeFileSync(sitemap, fs.readFileSync(sitemap, 'utf-8').replace('</urlset>', ''));
+    assert.match(verifyDist(dist, true).join('\n'), /sitemap.xml does not match the generated XML structure/);
+  } finally {
+    fs.rmSync(dist, { recursive: true, force: true });
+  }
+});
+
 test('build guard catches missing, duplicate and unapproved sitemap URLs', () => {
   const dist = writeFixture('index, follow');
   try {
