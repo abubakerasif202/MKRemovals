@@ -89,14 +89,21 @@ test('Zero HF Removals or Noor Removals brand leakage across all content, config
   }
 });
 
-test('Structured data omits unverified aggregateRating, review, priceRange, and PostalAddress', () => {
+test('Structured data omits unverified aggregateRating, review, and PostalAddress', () => {
   const jsonLd = buildMovingCompanyJsonLd() as Record<string, unknown>;
   assert.equal(jsonLd.name, 'MRK Removals Adelaide');
   assert.equal(jsonLd.url, 'https://mrkremovalsadelaide.com.au');
   assert.equal('aggregateRating' in jsonLd, false);
   assert.equal('review' in jsonLd, false);
-  assert.equal('priceRange' in jsonLd, false);
   assert.equal('address' in jsonLd, false);
+});
+
+test('Structured data priceRange matches the published indicative hourly rate', () => {
+  const jsonLd = buildMovingCompanyJsonLd() as Record<string, unknown>;
+  const { min, max } = mrkBusiness.indicativeHourlyAUD.value;
+  assert.equal(jsonLd.priceRange, `$${min}–$${max} per hour (incl. GST)`);
+  assert.ok(String(jsonLd.priceRange).length < 100, 'priceRange must stay under 100 characters');
+  assert.ok(formatIndicativeRateHeadline().includes(`$${min}–$${max}`), 'priceRange must match the visible headline rate');
 });
 
 test('All service and service-area slugs are unique and resolve valid SEO metadata', () => {
