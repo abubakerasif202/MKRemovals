@@ -44,6 +44,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onNa
   };
 
   const photo = getServicePhoto(service.id);
+  const isOfficeRelocation = service.slug === 'office-commercial-relocations';
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-14">
@@ -67,7 +68,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onNa
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B1B33] tracking-tight">
-              {service.slug === 'office-commercial-relocations' ? 'Office Removalists in Adelaide' : `${service.title} in Adelaide`}
+              {isOfficeRelocation ? 'Office Removalists in Adelaide' : `${service.title} in Adelaide`}
             </h1>
 
             <p className="text-base sm:text-lg text-[#33445C] leading-relaxed">
@@ -82,7 +83,9 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onNa
                 sizes="(min-width: 1024px) 66vw, 100vw"
                 width={1448}
                 height={720}
-                priority={service.slug === 'office-commercial-relocations'}
+                mobileSrc={isOfficeRelocation ? '/assets/photography/mrk_office_banner_mobile-960.webp' : undefined}
+                mobileSizes="calc(100vw - 34px)"
+                priority={isOfficeRelocation}
                 className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B33]/60 via-[#0B1B33]/10 to-transparent" />

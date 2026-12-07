@@ -17,3 +17,26 @@ test('prerender preloads the home hero only on the homepage and prioritises the 
     }
   }
 });
+
+test('office hero ships lighter mobile sources without changing the desktop fallback', async ({ request }) => {
+  const response = await request.get('/services/office-commercial-relocations');
+  expect(response.ok()).toBeTruthy();
+  const html = await response.text();
+  const officeHero = [...html.matchAll(/<picture\b[^>]*>[\s\S]*?<\/picture>/gi)]
+    .find(([picture]) => picture.includes('mrk_s_seamless_adelaide_office_move-960.webp'))?.[0] ?? '';
+  for (const format of ['avif', 'webp']) {
+    expect(officeHero).toContain(`media="(max-width: 767px)" type="image/${format}"`);
+    for (const width of [420, 640, 960, 1152]) {
+      const asset = `/assets/photography/mrk_office_banner_mobile-${width}.${format}`;
+      expect(officeHero).toContain(`${asset} ${width}w`);
+      const mobile = await request.get(asset);
+      expect(mobile.ok()).toBeTruthy();
+      expect(mobile.headers()['content-type']).toContain(`image/${format}`);
+      if (width === 960) {
+        const desktop = await request.get(`/assets/photography/mrk_s_seamless_adelaide_office_move-960.${format}`);
+        expect(desktop.ok()).toBeTruthy();
+        expect((await mobile.body()).length).toBeLessThan((await desktop.body()).length * (format === 'avif' ? 0.7 : 0.85));
+      }
+    }
+  }
+});

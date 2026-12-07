@@ -134,11 +134,8 @@ async function prerender() {
       `<meta name="twitter:description" content="${escapeXml(seo.description)}" />`
     );
 
-    // Inject Route JSON-LD structured data before </head>
-    const jsonLdTag = `${fontPreloads}\n    <script type="application/ld+json">${JSON.stringify(
-      seo.jsonLd
-    )}</script>\n  </head>`;
-    pageHtml = pageHtml.replace(/<\/head>/i, jsonLdTag);
+    // SeoHead already renders the route JSON-LD inside the SSR root.
+    pageHtml = pageHtml.replace(/<\/head>/i, `${fontPreloads}\n  </head>`);
 
     // Replace Root element with SSR pre-rendered content
     pageHtml = pageHtml.replace(

@@ -62,6 +62,19 @@ if (fs.existsSync(heroSource)) {
   }
 }
 
+
+// The office LCP image keeps the desktop composition but uses lighter variants below 768px.
+const officeSource = 'assets-src/photography/mrk-site-graphics/mrk_s_seamless_adelaide_office_move.png';
+if (fs.existsSync(officeSource)) {
+  for (const w of [420, 640, 960, 1152]) {
+    const resized = sharp(officeSource).resize({ width: w, withoutEnlargement: true });
+    await resized.clone().webp({ quality: 69, effort: 6 })
+      .toFile(path.join(OUT_PHOTO, `mrk_office_banner_mobile-${w}.webp`));
+    await resized.clone().avif({ quality: 50, effort: 6 })
+      .toFile(path.join(OUT_PHOTO, `mrk_office_banner_mobile-${w}.avif`));
+  }
+}
+
 // ---- Owner-supplied MRK logos (transparent PNGs, readable directly on the light page) -------------
 const logoSrc = (name) => `assets-src/logos/mrk-logo-${name}.png`;
 async function trimmed(name) {
