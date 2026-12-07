@@ -141,3 +141,17 @@ test('XML Sitemap contains only approved public canonical indexable routes and e
 
   assert.equal(sitemapXml.includes('/api/'), false);
 });
+
+test('commercial intent is mapped to one canonical service entity and homepage identifies the site', () => {
+  const officePath = '/services/office-commercial-relocations';
+  const office = resolveRouteSeo(officePath, true);
+  const schema = office.jsonLd.find((node) => node['@type'] === 'Service');
+  assert.match(office.title, /^Office Removalists Adelaide/);
+  assert.equal(office.canonicalUrl, buildCanonicalUrl(officePath));
+  assert.equal(schema?.['@id'], `${office.canonicalUrl}#service`);
+  assert.deepEqual(schema?.provider, { '@id': `${buildCanonicalUrl('/')}#organization` });
+  const home = resolveRouteSeo('/', true);
+  assert.match(home.title, /^Removalists Adelaide/);
+  assert.equal(home.jsonLd.find((node) => node['@type'] === 'WebSite')?.url, home.canonicalUrl);
+  assert.equal(home.jsonLd.some((node) => node['@type'] === 'BreadcrumbList'), false);
+});

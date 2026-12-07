@@ -128,8 +128,8 @@ export function buildMovingCompanyJsonLd() {
     url: mrkBusiness.canonicalOrigin,
     telephone: mrkBusiness.phoneInternational,
     email: mrkBusiness.enquiryEmail,
-    logo: `/assets/brand/mrk-logo-circle.webp`,
-    image: `/assets/brand/og-image.jpg`,
+    logo: `${mrkBusiness.canonicalOrigin}/assets/brand/mrk-logo-circle.webp`,
+    image: `${mrkBusiness.canonicalOrigin}/assets/brand/og-image.jpg`,
     areaServed: {
       '@type': 'City',
       name: 'Adelaide',
@@ -203,14 +203,24 @@ export function resolveRouteSeo(
   if (cleanPath === '/') {
     const breadcrumbs = [{ name: 'Home', path: '/' }];
     return {
-      title: 'MRK Removals Adelaide — House, Apartment & Office Movers',
+      title: 'Removalists Adelaide | House & Office Movers | MRK Removals',
       description:
-        'Careful Adelaide removalists for houses, apartments, offices and furniture moves. Indicative hourly rates $130–$135. Request a quote or call 0423 653 342.',
+        'Plan your Adelaide move with MRK Removals. House, apartment, furniture and office removals with clear pricing and direct owner communication. Request a free quote.',
       canonicalUrl: buildCanonicalUrl('/'),
       robots,
       ogType: 'website',
       breadcrumbs,
-      jsonLd: [baseOrg, buildBreadcrumbJsonLd(breadcrumbs)],
+      jsonLd: [
+        baseOrg,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          '@id': `${buildCanonicalUrl('/')}#website`,
+          url: buildCanonicalUrl('/'),
+          name: mrkBusiness.brandName,
+          publisher: { '@id': baseOrg['@id'] },
+        },
+      ],
     };
   }
 
@@ -243,6 +253,7 @@ export function resolveRouteSeo(
       const serviceSchema = {
         '@context': 'https://schema.org',
         '@type': 'Service',
+        '@id': `${buildCanonicalUrl(cleanPath)}#service`,
         name: `${service.title} — Adelaide`,
         description: service.summary,
         provider: {
@@ -255,8 +266,8 @@ export function resolveRouteSeo(
         url: buildCanonicalUrl(`/services/${service.slug}`),
       };
       return {
-        title: `${service.title} Adelaide | MRK Removals Adelaide`,
-        description: `${service.summary} Request a tailored moving quote or call 0423 653 342.`,
+        title: service.seoTitle,
+        description: service.seoDescription,
         canonicalUrl: buildCanonicalUrl(`/services/${service.slug}`),
         robots,
         ogType: 'article',
@@ -293,8 +304,8 @@ export function resolveRouteSeo(
         { name: area.title, path: `/service-areas/${area.slug}` },
       ];
       return {
-        title: `Removalists ${area.title} | MRK Removals Adelaide`,
-        description: `${area.summary} Plan access, parking, and moving logistics with MRK Removals Adelaide. Call 0423 653 342.`,
+        title: area.seoTitle ?? `Removalists ${area.title} | MRK Removals Adelaide`,
+        description: area.seoDescription ?? `${area.summary} Plan access, parking, and moving logistics with MRK Removals Adelaide. Call 0423 653 342.`,
         canonicalUrl: buildCanonicalUrl(`/service-areas/${area.slug}`),
         robots,
         ogType: 'article',
@@ -310,7 +321,7 @@ export function resolveRouteSeo(
       { name: 'Indicative Pricing', path: '/pricing' },
     ];
     return {
-      title: 'Indicative Hourly Rates ($130–$135/hr) | MRK Removals Adelaide',
+      title: 'Removalist Prices Adelaide | $130–$135/hr | MRK Removals',
       description:
         'Transparent indicative hourly rates ($130–$135/hr) and what affects your Adelaide moving quote. Rates include GST, 3-hour minimum plus 1-hour call-out fee.',
       canonicalUrl: buildCanonicalUrl('/pricing'),
@@ -361,7 +372,7 @@ export function resolveRouteSeo(
       { name: 'Request a Quote', path: '/quote' },
     ];
     return {
-      title: 'Request an Adelaide Moving Quote | MRK Removals Adelaide',
+      title: 'Request a Moving Quote in Adelaide | MRK Removals',
       description:
         'Submit your pickup and destination suburbs, inventory, and access details for a tailored Adelaide moving quote from MRK Removals Adelaide.',
       canonicalUrl: buildCanonicalUrl('/quote'),

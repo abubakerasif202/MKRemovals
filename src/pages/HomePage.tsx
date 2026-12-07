@@ -91,7 +91,7 @@ const editorials = [
   {
     slug: "office-commercial-relocations",
     icon: BriefcaseBusiness,
-    label: "Office relocations",
+    label: "Office removals",
     title: "New workspace.\nSame momentum.",
     body: "Give your business a considered move. Plan equipment, furniture and access together, with a clear sequence for your relocation.",
     image: photos.officeRelocation,
@@ -240,7 +240,7 @@ export const HomePage: React.FC<{ onNavigate: (path: string) => void }> = ({
             <em>planned with precision.</em>
           </h1>
           <p className="hero-description mrk-rise">
-            House, apartment and office moves across Adelaide, South Australia.
+            House, apartment, furniture and office moves across Adelaide.
             A considered move, coordinated directly with Moe.
           </p>
           <div className="cinema-actions mrk-rise">
@@ -347,8 +347,7 @@ export const HomePage: React.FC<{ onNavigate: (path: string) => void }> = ({
                   onClick={go(`/services/${item.slug}`)}
                   className="cinema-detail"
                 >
-                  Explore service <MoveUpRight size={16} />
-                  <span className="sr-only">: {item.label}</span>
+                  Explore {item.label.toLowerCase()} <MoveUpRight size={16} />
                 </a>
               </div>
             </div>
@@ -417,7 +416,7 @@ export const HomePage: React.FC<{ onNavigate: (path: string) => void }> = ({
           <p className="rate-label">Indicative hourly rates · GST included</p>
           <p>{getMandatoryRateDisclaimer()}</p>
           <a className="cinema-detail" href="/pricing" onClick={go("/pricing")}>
-            Understand your moving quote <ArrowRight size={18} />
+            See Adelaide moving prices <ArrowRight size={18} />
           </a>
         </div>
         <div className="pricing-panel">

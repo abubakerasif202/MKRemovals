@@ -108,7 +108,8 @@ test('All service and service-area slugs are unique and resolve valid SEO metada
 
   for (const service of MRK_SERVICES) {
     const seo = resolveRouteSeo(`/services/${service.slug}`);
-    assert.ok(seo.title.includes(service.title));
+    assert.equal(seo.title, service.seoTitle);
+    assert.equal(seo.description, service.seoDescription);
     assert.equal(seo.canonicalUrl, `https://mrkremovalsadelaide.com.au/services/${service.slug}`);
   }
 });

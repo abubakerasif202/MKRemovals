@@ -4,6 +4,8 @@ export interface ServiceItem {
   indexNumber: string;
   title: string;
   shortTitle: string;
+  seoTitle: string;
+  seoDescription: string;
   kicker: string;
   summary: string;
   heroDescription: string;
@@ -27,6 +29,8 @@ export const MRK_SERVICES: ServiceItem[] = [
   {
     id: 'house-removals',
     slug: 'house-removals',
+    seoTitle: 'House Removalists Adelaide | MRK Removals',
+    seoDescription: 'Plan a local house move in Adelaide. Tell MRK about furniture, stairs and truck access at both homes so we can scope your moving quote.',
     indexNumber: '01',
     title: 'Residential House Removals',
     shortTitle: 'House Removals',
@@ -94,6 +98,8 @@ export const MRK_SERVICES: ServiceItem[] = [
   {
     id: 'apartment-strata-moves',
     slug: 'apartment-strata-moves',
+    seoTitle: 'Apartment Removalists Adelaide | MRK Removals',
+    seoDescription: 'Moving into an Adelaide apartment? Plan strata access, lift bookings, stairs and loading bays with MRK. Share the building rules for a tailored quote.',
     indexNumber: '02',
     title: 'Apartment & Strata Relocations',
     shortTitle: 'Apartment Moves',
@@ -161,65 +167,76 @@ export const MRK_SERVICES: ServiceItem[] = [
   {
     id: 'office-commercial-relocations',
     slug: 'office-commercial-relocations',
+    seoTitle: 'Office Removalists Adelaide | Commercial Relocations | MRK',
+    seoDescription: 'Plan an Adelaide office move with MRK. Coordinate desks, boxed equipment, building access and a staged move. Request a commercial moving quote.',
     indexNumber: '03',
     title: 'Office & Commercial Relocations',
     shortTitle: 'Office Relocations',
-    kicker: 'Workstations, Studios & Retail Fit-Outs',
+    kicker: 'Office Furniture & Workplace Moves',
     summary:
-      'Organized commercial transitions for small-to-medium offices, consulting suites, creative studios, and retail spaces across Adelaide.',
+      'Adelaide office and commercial relocations for desks, chairs, filing cabinets, boardroom furniture and boxed equipment.',
     heroDescription:
-      'Relocating a workplace demands structured labelling and minimal operational downtime. We move workstations, boardroom tables, filing archives, boxed IT equipment, and studio fixtures systematically.',
+      'Tell Moe what needs to move, which teams need their workstations first and when each building is available. MRK can use that information to plan loading and unloading across both addresses and scope your commercial quote.',
     idealFor: [
-      'Professional suites, medical/allied health rooms, and legal or accounting offices',
-      'Creative studios, showrooms, and boutique retail spaces',
-      'Internal floor-to-floor office reconfigurations',
-      'Businesses preferring early-morning or scheduled transition windows',
+      'Small and medium offices moving desks, chairs, storage and boardroom furniture',
+      'Studios and showrooms moving furniture and boxed stock',
+      'Workplace moves where furniture needs to arrive in a particular order',
     ],
     whatAffectsYourQuote: [
       {
-        factor: 'Workstation & Desk Count',
+        factor: 'Furniture, Boxes & Equipment',
         detail:
-          'Number of sit-stand desks, ergonomic chairs, tambour cabinets, and whether modular desks require disassembly.',
+          'List workstation counts, boardroom furniture, archive boxes and pre-packed monitors. Flag oversized or leased items separately so handling can be confirmed before booking.',
       },
       {
-        factor: 'Building Access & Security Sign-In',
+        factor: 'Loading & Building Access',
         detail:
-          'Commercial tower dock bookings, swipe-card access across floors, and after-hours building access protocols.',
+          'Share dock times, vehicle height limits, goods-lift dimensions and the distance from the truck to each floor. Tell us who can grant access at each address.',
       },
       {
-        factor: 'Archive & Stock Volume',
+        factor: 'Move Sequence',
         detail:
-          'Heavy archive boxes, paper stock, or retail shelving require balanced trolley loads and weight distribution.',
+          'Tell us which desks or meeting rooms need to be usable first and which items can wait. If the buildings have different access windows, include both in your quote request.',
       },
       {
-        factor: 'IT & Monitor Preparation',
+        factor: 'Preparation & Timing',
         detail:
-          'Whether monitors, desktop towers, and cabling are pre-disconnected and boxed by your staff prior to loading.',
+          'Confirm what your team will have disconnected, packed or dismantled before arrival, and what you would like MRK to assess.',
       },
     ],
     preparationChecklist: [
-      'Assign a floor-plan number to every desk at the new office and label crates/furniture with matching zone codes.',
-      'Have staff disconnect and pack laptops, monitors, keyboards, and personal desk items into labelled cartons.',
-      'Empty lateral filing cabinets and tall bookshelves so units can be moved safely without structural racking.',
-      'Confirm commercial loading dock reservation times and security contacts at both sites.',
+      'Nominate a contact for each building and confirm dock, lift and security bookings with building management.',
+      'Label desks, cartons and loose furniture with their destination room or workstation number.',
+      'Ask your IT team to disconnect equipment and pack monitors, and keep sensitive records separate.',
+      'Mark furniture that must arrive first on the destination floor plan and share changes with Moe before moving day.',
     ],
     whatToConfirmWithUs: [
-      'Preferred move day and whether building management restricts commercial moves to specific hours.',
-      'List of oversized items such as 10-seater boardroom tables, commercial printers/copiers, or fireproof safes.',
-      'Tax invoice requirements, ABN details (ABN 95 685 822 473 supplied), and hourly rate terms (rate includes GST).',
+      'Both addresses, proposed date and any fixed access or handover windows.',
+      'Your item list, items requiring individual assessment and who will handle dismantling or reconnection.',
+      'The rate, 3-hour minimum booking, 1-hour call-out fee and any other quoted terms before confirming.',
     ],
     adelaideLogisticsNote:
-      'For CBD and fringe commercial precincts (Kent Town, Greenhill Road, Unley Road, Mile End), coordinating dock access outside peak commuter windows significantly speeds up turnaround.',
+      'If either address is in the Adelaide CBD, confirm where the truck can legally stop and whether the goods lift needs a separate booking. Share any loading route restrictions for both addresses.',
     faqs: [
       {
-        question: 'Do you disconnect server racks or hardwired commercial photocopiers?',
+        question: 'Can we move office furniture without moving the whole workplace?',
         answer:
-          'Your IT technician or print-lease provider should decommission and secure specialized servers or leased multifunction copiers prior to transport; once prepared, we handle the physical relocation.',
+          'Send your furniture list, building access details and pickup and delivery windows. MRK can confirm the scope and applicable minimum booking in your quote.',
       },
       {
-        question: 'Can we move just a boardroom suite and 8 workstations?',
+        question: 'Can you disconnect or reconnect office IT equipment?',
         answer:
-          'Yes. Share your inventory list in the quote form and we will scope the move to match your exact commercial load.',
+          'Arrange disconnection and reconnection with your IT team or equipment supplier. List any boxed equipment you want moved and ask MRK to assess unusual or specialised items before booking.',
+      },
+      {
+        question: 'What should I include in an office relocation quote request?',
+        answer:
+          'Include both addresses, the proposed date, desks and cartons, any bulky items, dock or lift restrictions and the order each team needs its furniture delivered.',
+      },
+      {
+        question: 'Can we plan the move around a booked loading dock?',
+        answer:
+          'Share the dock and lift windows at both buildings and any vehicle height limits. MRK can confirm whether those windows fit the move before you commit.',
       },
     ],
     relatedSlugs: ['apartment-strata-moves', 'heavy-bulky-item-moves', 'furniture-single-item-moves'],
@@ -228,6 +245,8 @@ export const MRK_SERVICES: ServiceItem[] = [
   {
     id: 'furniture-single-item-moves',
     slug: 'furniture-single-item-moves',
+    seoTitle: 'Furniture Removalists Adelaide | MRK Removals',
+    seoDescription: 'Arrange an Adelaide furniture move, from single items to partial loads. Share measurements, pickup details and access to confirm scope and price.',
     indexNumber: '04',
     title: 'Furniture & Few-Item Removals',
     shortTitle: 'Furniture Removals',
@@ -294,6 +313,8 @@ export const MRK_SERVICES: ServiceItem[] = [
   {
     id: 'packing-move-preparation',
     slug: 'packing-move-preparation',
+    seoTitle: 'Packing Services Adelaide | MRK Removals',
+    seoDescription: 'Ask MRK about packing and move preparation in Adelaide. Discuss which rooms, fragile items and materials to include in your moving quote.',
     indexNumber: '05',
     title: 'Packing & Move Preparation Support',
     shortTitle: 'Packing & Prep',
@@ -355,6 +376,8 @@ export const MRK_SERVICES: ServiceItem[] = [
   {
     id: 'heavy-bulky-item-moves',
     slug: 'heavy-bulky-item-moves',
+    seoTitle: 'Heavy Furniture & Bulky Item Moves Adelaide | MRK',
+    seoDescription: 'Need to move heavy or bulky furniture in Adelaide? Share dimensions, estimated weight and stairs so MRK can assess access and suitability before quoting.',
     indexNumber: '06',
     title: 'Heavy & Bulky Item Handling',
     shortTitle: 'Heavy & Bulky Items',

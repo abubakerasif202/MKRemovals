@@ -47,12 +47,12 @@ export const QuotePage: React.FC<QuotePageProps> = ({ searchQuery = '', onNaviga
               <span>Tailored Adelaide Relocation Quotes</span>
             </div>
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B1B33] tracking-tight">
-              Request a Moving Quote
+              Request an Adelaide Moving Quote
             </h1>
             <p className="text-sm sm:text-base text-[#33445C] leading-relaxed">
               Provide your pickup and destination suburbs, property access details, and key furniture items
               below, or call <strong className="text-[#0B1B33] font-mono font-semibold">{mrkBusiness.phoneDisplay}</strong> to
-              discuss your move directly with Mubashar.
+              discuss your move directly with Mubashar. Include stairs, lift bookings, long carries or bulky items so we can assess access at both addresses.
             </p>
           </div>
 

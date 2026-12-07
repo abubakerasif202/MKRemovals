@@ -41,7 +41,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
             <span>Transparent Rate Guidance · No Hidden Calculators</span>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B1B33] tracking-tight">
-            Indicative Hourly Rates &amp; Quote Scoping
+            Adelaide Removalist Prices
           </h1>
           <p className="text-base text-[#33445C] leading-relaxed">
             Every household and commercial relocation across Adelaide differs in inventory volume,
@@ -127,6 +127,21 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
             </ul>
           </div>
         </div>
+      </section>
+
+      <section className="mrk-surface rounded-2xl p-6 border border-[#D7E0EC] space-y-3">
+        <h2 className="font-display text-xl font-bold text-[#0B1B33]">What could a move cost?</h2>
+        <p className="text-sm text-[#33445C] leading-relaxed">
+          If the 1-hour call-out is charged at the same indicative rate as the move, a 3-hour booking
+          would be 4 billable hours: <strong>$520–$540 including GST</strong>. A 5-hour move on the
+          same assumption would be 6 billable hours: <strong>$780–$810 including GST</strong>.
+        </p>
+        <p className="text-sm text-[#33445C] leading-relaxed">
+          These examples assume no other quoted charges and are not fixed prices. Confirm the
+          rate and call-out amount for your move. Planning a workplace move? See what our{' '}
+          <a href="/services/office-commercial-relocations" className="underline">Adelaide office removalists</a>
+          {' '}need to scope a quote.
+        </p>
       </section>
 
       {/* What Determines Your Total Moving Time & Cost */}
