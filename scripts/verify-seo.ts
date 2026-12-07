@@ -58,10 +58,13 @@ function readInternalPaths(html: string, pageUrl: string): string[] {
   });
 }
 
-function hasSchemaNodes(html: string): boolean {
-  const scripts = [...html.matchAll(/<script\b[^>]*\stype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
-  if (scripts.length === 0) return false;
-  return scripts.every(([, body]) => {
+function readSchemaBlocks(html: string): string[] {
+  return [...html.matchAll(/<script\b[^>]*\stype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
+    .map(([, body]) => body.trim());
+}
+
+function hasSchemaNodes(scripts: string[]): boolean {
+  return scripts.length > 0 && scripts.every((body) => {
     try {
       const value: unknown = JSON.parse(body);
       const nodes: unknown[] = Array.isArray(value) ? value : [value];
@@ -156,7 +159,9 @@ export function verifyDist(dist: string, indexable: boolean, vercelJsonPath = pa
     if (headings.length !== 1 || !headings[0][1].replace(/<[^>]*>/g, '').trim()) {
       errors.push(`${loc}: expected exactly one non-empty prerendered H1`);
     }
-    if (!hasSchemaNodes(html)) errors.push(`${loc}: missing or invalid Schema.org JSON-LD in prerendered HTML`);
+    const schemaBlocks = readSchemaBlocks(html);
+    if (!hasSchemaNodes(schemaBlocks)) errors.push(`${loc}: missing or invalid Schema.org JSON-LD in prerendered HTML`);
+    if (new Set(schemaBlocks).size !== schemaBlocks.length) errors.push(`${loc}: duplicate Schema.org JSON-LD block in prerendered HTML`);
 
     const links = [...new Set(readInternalPaths(html, loc))];
     pageLinks.set(pathname, links);

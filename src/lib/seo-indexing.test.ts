@@ -154,3 +154,19 @@ test('build guard catches missing headings, duplicate metadata, malformed JSON-L
     fs.rmSync(dist, { recursive: true, force: true });
   }
 });
+
+test('build guard rejects a duplicate route JSON-LD block', () => {
+  const dist = writeFixture('index, follow');
+  try {
+    const home = pageFileFor(dist, '/');
+    const html = fs.readFileSync(home, 'utf-8');
+    const schema = html.match(/<script type="application\/ld\+json">.*?<\/script>/)?.[0];
+    assert.ok(schema);
+    fs.writeFileSync(home, html.replace('</head>', `${schema}</head>`));
+    assert.match(verifyDist(dist, true).join('\n'), /duplicate Schema.org JSON-LD block/);
+    fs.writeFileSync(home, html.replace('</head>', `${schema.replace('MovingCompany', 'WebSite')}</head>`));
+    assert.deepEqual(verifyDist(dist, true), []);
+  } finally {
+    fs.rmSync(dist, { recursive: true, force: true });
+  }
+});
