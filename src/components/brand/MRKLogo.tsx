@@ -1,4 +1,30 @@
 import React from 'react';
+import { mrkBusiness } from '../../config/business';
+
+interface MRKWordmarkProps {
+  sizes: string;
+  loading?: 'lazy';
+  className?: string;
+}
+
+export function MRKWordmark({ sizes, loading, className }: MRKWordmarkProps) {
+  const srcSet = [192, 384, 576]
+    .map((width) => `/assets/brand/mrk-logo-horizontal-${width}.webp ${width}w`)
+    .concat(`${mrkBusiness.brandAssets.logoWordmark} 720w`)
+    .join(', ');
+  return (
+    <img
+      src={mrkBusiness.brandAssets.logoWordmark}
+      srcSet={srcSet}
+      sizes={sizes}
+      alt={mrkBusiness.brandName}
+      width={720}
+      height={251}
+      loading={loading}
+      className={className}
+    />
+  );
+}
 
 interface MRKVectorEmblemProps {
   className?: string;

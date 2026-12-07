@@ -81,6 +81,17 @@ for (const [name, width] of Object.entries(LOGO_OUT)) {
   }
 }
 
+// The shared header/footer display the same horizontal lockup at up to 192 CSS px.
+if (fs.existsSync(logoSrc('horizontal'))) {
+  const horizontal = await trimmed('horizontal');
+  for (const width of [192, 384, 576]) {
+    await sharp(horizontal)
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality: 88, alphaQuality: 95, effort: 5 })
+      .toFile(path.join(OUT_BRAND, `mrk-logo-horizontal-${width}.webp`));
+  }
+}
+
 // Favicon (round emblem) and iOS home-screen icon (opaque white tile, iOS fills transparency with black).
 if (fs.existsSync(logoSrc('circle'))) {
   const circle = await trimmed('circle');

@@ -8,7 +8,7 @@ import {
 } from '../../config/business';
 import { MRK_SERVICES } from '../../content/services';
 import { MRK_SERVICE_AREAS } from '../../content/service-areas';
-import { MRKVectorEmblem } from '../brand/MRKLogo';
+import { MRKWordmark } from '../brand/MRKLogo';
 
 interface FooterProps {
   currentPath: string;
@@ -60,11 +60,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, currentPath }) => {
             {/* Brand & Direct Contact Column */}
             <div className="lg:col-span-4 space-y-4">
               <div className="space-y-2">
-                <img
-                  src={mrkBusiness.brandAssets.logoWordmark}
-                  alt="MRK Removals Adelaide"
-                  width={720}
-                  height={251}
+                <MRKWordmark
+                  sizes="184px"
                   loading="lazy"
                   className="h-16 w-auto drop-shadow-[0_6px_10px_rgba(11,27,51,0.16)]"
                 />
