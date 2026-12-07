@@ -117,9 +117,17 @@ export function getRobotsDirectiveForRoute(
   return isProductionAuthorized ? 'index, follow' : 'noindex, nofollow';
 }
 
+/** Structured-data price range derived from the single source of truth for rates. */
+export function buildPriceRange(): string {
+  const { min, max, unit, gst } = mrkBusiness.indicativeHourlyAUD.value;
+  return `$${min}–$${max} per ${unit}${gst === 'included' ? ' (incl. GST)' : ''}`;
+}
+
 export function buildMovingCompanyJsonLd() {
   // Strictly includes only verified/supplied MRK facts per AGENT.md Section 12.
-  // Never includes aggregateRating, review, priceRange, or unverified street address.
+  // Never includes aggregateRating, review, or unverified street address.
+  // priceRange mirrors the owner-supplied indicative hourly rate shown on /pricing
+  // (approved for structured data by the site owner, 8 Dec 2026).
   return {
     '@context': 'https://schema.org',
     '@type': 'MovingCompany',
@@ -130,6 +138,7 @@ export function buildMovingCompanyJsonLd() {
     email: mrkBusiness.enquiryEmail,
     logo: `${mrkBusiness.canonicalOrigin}/assets/brand/mrk-logo-circle.webp`,
     image: `${mrkBusiness.canonicalOrigin}/assets/brand/og-image.jpg`,
+    priceRange: buildPriceRange(),
     areaServed: {
       '@type': 'City',
       name: 'Adelaide',
