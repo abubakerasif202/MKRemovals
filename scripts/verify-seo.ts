@@ -46,12 +46,11 @@ function robotsDisallows(robotsTxt: string, pathname: string): boolean {
     .some((rule) => pathname.startsWith(rule));
 }
 
-function readInternalPaths(html: string): string[] {
+function readInternalPaths(html: string, pageUrl: string): string[] {
   return [...html.matchAll(/<a\b[^>]*\shref=["']([^"']+)["']/gi)].flatMap((match) => {
     const href = match[1];
-    if (!href.startsWith('/') && !href.startsWith('https://')) return [];
     try {
-      const url = new URL(href, mrkBusiness.canonicalOrigin);
+      const url = new URL(href, pageUrl);
       return url.origin === mrkBusiness.canonicalOrigin ? [url.pathname] : [];
     } catch {
       return [];
@@ -159,7 +158,7 @@ export function verifyDist(dist: string, indexable: boolean, vercelJsonPath = pa
     }
     if (!hasSchemaNodes(html)) errors.push(`${loc}: missing or invalid Schema.org JSON-LD in prerendered HTML`);
 
-    const links = [...new Set(readInternalPaths(html))];
+    const links = [...new Set(readInternalPaths(html, loc))];
     pageLinks.set(pathname, links);
     for (const link of links) {
       if (!knownPaths.has(link)) errors.push(`${loc}: internal link does not match a canonical route: ${link}`);

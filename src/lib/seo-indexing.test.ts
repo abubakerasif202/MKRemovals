@@ -139,7 +139,7 @@ test('build guard catches missing headings, duplicate metadata, malformed JSON-L
   try {
     const home = pageFileFor(dist, '/');
     const html = fs.readFileSync(home, 'utf-8');
-    fs.writeFileSync(home, html.replace('href="/pricing"', 'href="/missing"')
+    fs.writeFileSync(home, html.replace('href="/pricing"', 'href="./missing"')
       .replace('<h1>Heading /</h1>', '')
       .replace('"@type":"MovingCompany"', '"@type":'));
     const pricing = pageFileFor(dist, '/pricing');

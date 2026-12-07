@@ -9,6 +9,18 @@ import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { MoveScopeBuilder } from '../components/interactive/MoveScopeBuilder';
 import { QuoteForm, SIZE_NOT_SELECTED } from '../components/forms/QuoteForm';
 
+const exampleCurrency = new Intl.NumberFormat('en-AU', {
+  style: 'currency',
+  currency: 'AUD',
+  maximumFractionDigits: 2,
+  minimumFractionDigits: 0,
+});
+
+function formatIndicativeExample(billableHours: number): string {
+  const { min, max } = mrkBusiness.indicativeHourlyAUD.value;
+  return `${exampleCurrency.format(min * billableHours)}–${exampleCurrency.format(max * billableHours)}`;
+}
+
 interface PricingPageProps {
   onNavigate: (path: string) => void;
 }
@@ -133,8 +145,8 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
         <h2 className="font-display text-xl font-bold text-[#0B1B33]">What could a move cost?</h2>
         <p className="text-sm text-[#33445C] leading-relaxed">
           If the 1-hour call-out is charged at the same indicative rate as the move, a 3-hour booking
-          would be 4 billable hours: <strong>$520–$540 including GST</strong>. A 5-hour move on the
-          same assumption would be 6 billable hours: <strong>$780–$810 including GST</strong>.
+          would be 4 billable hours: <strong>{formatIndicativeExample(4)} including GST</strong>. A 5-hour move on the
+          same assumption would be 6 billable hours: <strong>{formatIndicativeExample(6)} including GST</strong>.
         </p>
         <p className="text-sm text-[#33445C] leading-relaxed">
           These examples assume no other quoted charges and are not fixed prices. Confirm the
